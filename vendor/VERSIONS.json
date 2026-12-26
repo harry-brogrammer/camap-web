@@ -1,0 +1,10 @@
+{
+  "maplibre-gl": {
+    "version": "5.24.2",
+    "license": "BSD-3-Clause"
+  },
+  "pmtiles": {
+    "version": "4.5.0",
+    "license": "BSD-3-Clause"
+  }
+}

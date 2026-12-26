@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="day" class="page">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="caMap gửi gì khỏi máy bạn, giữ gì, bao lâu, và cách xóa.">
+<title>Chính sách quyền riêng tư – caMap</title>
+<script>
+// Theme before the first paint, so that night never flashes white. Same rule as themeFor() in js/store.js.
+(function () {
+  var theme = "auto";
+  try {
+    var s = JSON.parse(localStorage.getItem("camap.settings")) || {};
+    if (/^(auto|day|sun|night)$/.test(s.theme)) theme = s.theme;
+    else if (s.night === "on") theme = "night";
+    else if (s.night === "off") theme = "day";
+  } catch (e) { /* private mode or broken data: automatic */ }
+  if (theme === "auto") {
+    var h = (new Date().getUTCHours() + 7) % 24; // Vietnam time
+    theme = h >= 18 || h < 6 ? "night" : "day";
+  }
+  document.documentElement.setAttribute("data-theme", theme);
+  document.querySelector('meta[name="theme-color"]').content = { day: "#ffffff", sun: "#ffffff", night: "#131517" }[theme];
+})();
+</script>
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/page.css">
+</head>
+<body>
+<header><a class="btn big" id="to-map" href="./"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5 8 12l7 7"/></svg>Về bản đồ</a></header>
+
+<main>
+<h1>Chính sách quyền riêng tư của caMap</h1>
+<ul>
+  <li>Ngày hiệu lực: 26/12/2026</li>
+  <li>Bên chịu trách nhiệm: Trương Công Định</li>
+  <li>Liên hệ về dữ liệu cá nhân: <a href="mailto:congdinh.truong98@gmail.com">congdinh.truong98@gmail.com</a></li>
+</ul>
+<p>Áp dụng cho bản web caMap ở camap.taolaolab.com và ứng dụng caMap trên Android. Chưa gồm bản đồ 3D ở camap.taolaolab.com/3d/.</p>
+
+<h2>Tóm tắt</h2>
+<ul>
+  <li>Không cần tài khoản. caMap không hỏi tên, email hay số điện thoại.</li>
+  <li>Không có quảng cáo, không có công cụ theo dõi hay phân tích hành vi.</li>
+  <li><b>Khi tìm đường lúc có mạng, điểm đi và điểm đến được gửi lên máy chủ caMap.</b> Nếu điểm đi là “Vị trí của bạn” thì đó là vị trí GPS của bạn.</li>
+  <li>Lúc dẫn đường, vị trí GPS được xử lý ngay trên máy. Vị trí chỉ được gửi đi khi app phải tìm lại đường.</li>
+  <li>Báo cáo “Qua được”, “Không qua được”, “Tuyến sai” chỉ gửi khi bạn bấm Gửi, và không kèm vị trí GPS của bạn.</li>
+</ul>
+
+<h2>Dữ liệu gửi khỏi máy bạn</h2>
+<h3>Bản web</h3>
+<table role="table">
+  <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Khi nào</th><th role="columnheader" scope="col">Gửi gì</th><th role="columnheader" scope="col">Gửi tới đâu</th></tr></thead>
+  <tbody role="rowgroup">
+    <tr role="row"><th role="rowheader" scope="row">Mở trang, xem bản đồ, tải bản đồ ngoại tuyến</th><td role="cell" data-h="Gửi gì">Yêu cầu tải trang, bản đồ, phông chữ, dữ liệu sông rạch. Không kèm vị trí GPS, nhưng phần bản đồ được tải cho biết vùng bạn đang xem</td><td role="cell" data-h="Gửi tới đâu">Nơi đặt trang web: GitHub Pages. Phông chữ và bản đồ nằm cùng chỗ này</td></tr>
+    <tr role="row"><th role="rowheader" scope="row">Tìm đường khi có mạng</th><td role="cell" data-h="Gửi gì">Điểm đi, điểm đến, giờ đi, thời gian chờ tối đa, loại ghe, chiều cao, mớn nước, bề rộng, tốc độ, khoảng dư an toàn</td><td role="cell" data-h="Gửi tới đâu">Máy chủ caMap, api.taolaolab.com</td></tr>
+    <tr role="row"><th role="rowheader" scope="row">Đi lệch, app tìm lại đường</th><td role="cell" data-h="Gửi gì">Như trên, với điểm đi là <b>vị trí GPS lúc đó</b></td><td role="cell" data-h="Gửi tới đâu">Máy chủ caMap</td></tr>
+    <tr role="row"><th role="rowheader" scope="row">Xem tình trạng cống, mực nước, độ mặn</th><td role="cell" data-h="Gửi gì">Yêu cầu tải dữ liệu, có thể kèm giờ muốn xem</td><td role="cell" data-h="Gửi tới đâu">Máy chủ caMap</td></tr>
+    <tr role="row"><th role="rowheader" scope="row">Bấm Gửi ở phần báo thực tế</th><td role="cell" data-h="Gửi gì">Xem phần “Báo cáo thực tế”</td><td role="cell" data-h="Gửi tới đâu">Máy chủ caMap</td></tr>
+  </tbody>
+</table>
+<p>Tìm địa điểm (gõ tên bến, chợ, sông) chạy ngay trên máy bạn. Khi mất mạng hoặc máy chủ không trả lời, việc tìm đường cũng chạy trên máy.</p>
+<h3>Ứng dụng Android</h3>
+<ul>
+  <li><b>Tìm đường khi có mạng:</b> gửi cùng loại dữ liệu như bản web tới máy chủ caMap. Điểm đi có thể là vị trí GPS của bạn.</li>
+  <li><b>Tìm địa điểm:</b> tìm trên máy trước. Không thấy thì app gửi chữ bạn gõ tới máy chủ caMap, không kèm vị trí GPS.</li>
+  <li><b>Cập nhật định kỳ:</b> khoảng 12 giờ một lần khi có mạng, app tải tình trạng cống, mực nước và độ mặn. Các yêu cầu này không kèm vị trí.</li>
+  <li>Bản đồ và phông chữ nằm sẵn trong máy.</li>
+  <li>App lấy vị trí qua dịch vụ vị trí của Google trên máy (Google Play services), hoặc qua GPS của Android nếu không có dịch vụ đó. Google xử lý dữ liệu theo chính sách của Google.</li>
+  <li>App chỉ dùng vị trí khi đang mở hoặc đang dẫn đường (có thông báo cố định), không xin quyền vị trí nền.</li>
+</ul>
+<h3>Địa chỉ IP và giọng đọc</h3>
+<ul>
+  <li>Như mọi kết nối internet, máy chủ caMap và GitHub thấy địa chỉ IP của bạn. GitHub xử lý theo chính sách của GitHub.</li>
+  <li>Giọng dẫn đường dùng bộ đọc có sẵn của trình duyệt hoặc máy. Một số bộ đọc có thể gửi câu cần đọc (có tên sông, cầu) lên máy chủ của hãng làm ra nó. caMap không kiểm soát việc này.</li>
+</ul>
+
+<h2>Báo cáo thực tế</h2>
+<p>Có trên cả bản web và ứng dụng Android. Trước khi gửi, app hiện rõ những gì sẽ gửi:</p>
+<ul>
+  <li>loại báo cáo: qua được, không qua được hoặc tuyến sai;</li>
+  <li>mã và vị trí của cầu, cống; hoặc vài điểm dọc tuyến, làm tròn khoảng 100 m. Khúc 1 km ở hai đầu tuyến bị bỏ, vì điểm đi có thể là chỗ bạn đang đứng. Tuyến quá ngắn thì chỉ gửi điểm giữa tuyến;</li>
+  <li>chiều cao, bề rộng, mớn nước của ghe;</li>
+  <li>giờ bạn báo; ghi chú và số mét từ gầm cầu tới mặt nước, nếu bạn viết. Đừng ghi tên hay số điện thoại vào ghi chú;</li>
+  <li>một mã ngẫu nhiên riêng cho từng báo cáo, chỉ để gửi lại không bị trùng.</li>
+</ul>
+<p>Mất sóng thì báo cáo nằm trong máy và tự gửi khi có mạng. Báo cáo không tự làm đổi dữ liệu cầu, cống hay kết quả tìm đường.</p>
+
+<h2>Máy chủ caMap giữ gì, bao lâu</h2>
+<table role="table">
+  <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Dữ liệu</th><th role="columnheader" scope="col">Có lưu không</th><th role="columnheader" scope="col">Giữ bao lâu</th></tr></thead>
+  <tbody role="rowgroup">
+    <tr role="row"><th role="rowheader" scope="row">Điểm đi, điểm đến, số đo ghe khi tìm đường</th><td role="cell" data-h="Có lưu không">Chỉ xử lý trong bộ nhớ để trả kết quả, không ghi ra tệp hay nhật ký</td><td role="cell" data-h="Giữ bao lâu">Không lưu</td></tr>
+    <tr role="row"><th role="rowheader" scope="row">Nhật ký máy chủ</th><td role="cell" data-h="Có lưu không">Có: giờ, loại yêu cầu, kết quả, thời gian xử lý, không kèm địa chỉ IP, vị trí hay chữ bạn tìm. Khi có lỗi thì ghi thêm thông tin kỹ thuật của lỗi, có thể gồm địa chỉ IP và chữ bạn tìm lúc đó.</td><td role="cell" data-h="Giữ bao lâu">Phần có địa chỉ IP: tối đa 14 ngày. Phần còn lại: tới khi hết chỗ chứa, bản cũ nhất bị xóa trước</td></tr>
+    <tr role="row"><th role="rowheader" scope="row">Địa chỉ IP</th><td role="cell" data-h="Có lưu không">Bình thường chỉ giữ trong bộ nhớ, để giới hạn số lần gọi trong một phút. Khi có lỗi thì xem dòng Nhật ký máy chủ</td><td role="cell" data-h="Giữ bao lâu">Tới lần dọn kế tiếp sau một phút, hoặc khi máy chủ khởi động lại</td></tr>
+    <tr role="row"><th role="rowheader" scope="row">Báo cáo thực tế</th><td role="cell" data-h="Có lưu không">Có: các mục ở phần trên và giờ nhận. Không lưu IP, loại máy hay danh tính. Chỉ người chịu trách nhiệm ở đầu trang xem.</td><td role="cell" data-h="Giữ bao lâu">12 tháng, rồi tự xóa</td></tr>
+  </tbody>
+</table>
+<p>Máy chủ api.taolaolab.com đặt ở Singapore, thuê của Oracle Cloud. Vậy nên khi bạn tìm đường lúc có mạng, dữ liệu gửi đi sẽ ra khỏi Việt Nam. Oracle chỉ cho thuê máy.</p>
+<p>caMap không bán và không chuyển dữ liệu này cho bên khác.</p>
+<p>Nhật ký truy cập của GitHub Pages do GitHub giữ, theo chính sách của GitHub.</p>
+
+<h2>Dữ liệu nằm trên máy bạn</h2>
+<ul>
+  <li><b>Bản web</b> lưu trong trình duyệt: loại ghe, cài đặt, vùng bản đồ xem lần cuối, tối đa 15 nơi vừa chọn, điểm đi và điểm đến gần nhất (trừ điểm GPS), tuyến gần nhất (<b>có cả điểm đi, có thể là vị trí GPS lúc tìm</b>), chuyến đang dẫn đường, báo cáo chờ gửi, và gói bản đồ đã tải.</li>
+  <li><b>Ứng dụng Android</b> lưu số đo ghe, cài đặt, nơi bạn đã lưu và tên bạn đặt cho nó, tối đa 6 nơi vừa chọn (không gồm vị trí GPS), báo cáo chờ gửi, danh sách tối đa 100 báo cáo gần nhất, dữ liệu cống, mực nước, độ mặn và bản đồ trong bộ nhớ riêng của app. Các thứ này không gửi về máy chủ caMap, trừ báo cáo bạn bấm gửi và số đo ghe khi tìm đường. Hệ điều hành có thể sao lưu dữ liệu của app theo cài đặt trên máy bạn.</li>
+</ul>
+<p>Muốn xóa trên bản web: chọn “Xóa tuyến đã lưu” trong Cài đặt, hoặc xóa dữ liệu của trang web trong trình duyệt. Trên Android: chọn “Xóa dữ liệu của tôi” trong Cài đặt, hoặc gỡ app. Báo cáo đã gửi thì vẫn nằm trên máy chủ theo thời hạn ở bảng trên.</p>
+<p>Khi bạn bấm “Chia sẻ tuyến”, đường link chứa tọa độ và tên điểm đi, điểm đến, và loại ghe. Ai có link đều xem được.</p>
+
+<h2>Quyền của bạn</h2>
+<ul>
+  <li>Không cấp hoặc tắt quyền vị trí bất cứ lúc nào trong cài đặt trình duyệt hoặc máy. Bạn vẫn chọn được điểm đi trên bản đồ.</li>
+  <li>Tắt mạng để tìm đường hoàn toàn trên máy, không gửi điểm đi và điểm đến. Bản web cần mở và tải đủ dữ liệu ít nhất một lần khi còn mạng.</li>
+  <li>Hỏi, yêu cầu xóa hoặc khiếu nại: viết thư tới <a href="mailto:congdinh.truong98@gmail.com">congdinh.truong98@gmail.com</a>. Vì báo cáo không gắn với danh tính, muốn xóa một báo cáo bạn cần cho biết cầu, cống và giờ đã báo.</li>
+</ul>
+<p>Theo Nghị định 356/2025/NĐ-CP, vị trí lấy từ dịch vụ định vị là dữ liệu cá nhân nhạy cảm. caMap chỉ dùng vị trí khi bạn cho phép, và bạn tắt được bất cứ lúc nào.</p>
+
+<h2>Khi chính sách thay đổi</h2>
+<p>Khi app gửi thêm loại dữ liệu mới, trang này được sửa cùng lúc, kèm ngày hiệu lực mới.</p>
+</main>
+<script>
+// Opened from the app: the map with its trip is still in the other tab, so close this one. Otherwise the link opens the map.
+document.getElementById("to-map").addEventListener("click", function (e) {
+  if (!window.opener) return;
+  e.preventDefault();
+  window.close();
+  setTimeout(function () { location.href = "./"; }, 300);
+});
+</script>
+</body>
+</html>

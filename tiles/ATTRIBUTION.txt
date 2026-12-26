@@ -1,0 +1,14 @@
+© OpenStreetMap contributors (ODbL)
+Bản đồ nền, đường thủy, cầu, cống, phà, chợ: dữ liệu © OpenStreetMap contributors, giấy phép ODbL 1.0
+  (https://www.openstreetmap.org/copyright).
+Nhãn chủ quyền (Quần đảo Hoàng Sa, Quần đảo Trường Sa, Biển Đông): p9_sovereignty (Wikidata CC0, Wikipedia).
+Đường bờ biển nước ngoài (Campuchia, Thái Lan, Malaysia, Trung Quốc, Borneo, Philippines) ngoài phạm vi
+  trích xuất OSM: đường tổng quát hóa vẽ tay (tiles_app/foreign_coast.py), chỉ dùng làm nền trung tính.
+
+Fonts (glyphs/): Noto Sans Regular, Noto Sans Bold - Copyright 2022 The Noto Project Authors,
+  SIL Open Font License 1.1 (glyphs/OFL.txt). Source: npm package @expo-google-fonts/noto-sans@0.4.2
+  (TTF from Google Fonts).
+Glyph PBFs generated with fontnik@0.7.7 (Mapbox, BSD-2-Clause) by tiles_app/glyphs.sh.
+Preview page libraries (vendor/): maplibre-gl@5.24.2 (BSD-3-Clause, vendor/LICENSE-maplibre-gl.txt),
+  pmtiles@4.5.0 (BSD-3-Clause).
+Tiles built with tippecanoe/tile-join (BSD-2-Clause) and osmium-tool (GPL-3.0, tool only).

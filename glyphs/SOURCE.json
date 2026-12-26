@@ -1,0 +1,5 @@
+{"fonts": {"package": "@expo-google-fonts/noto-sans@0.4.2", "files": ["400Regular/NotoSans_400Regular.ttf", "700Bold/NotoSans_700Bold.ttf"],
+  "license": "SIL Open Font License 1.1 (OFL.txt)", "copyright": "Copyright 2022 The Noto Project Authors"},
+ "tool": {"package": "fontnik@0.7.7", "license": "BSD-2-Clause"},
+ "ranges": "0-255 ... 65280-65535 (all 256)",
+ "fontstacks": ["Noto Sans Regular", "Noto Sans Bold"]}

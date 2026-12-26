@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="day" class="page">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="Số nào do caMap ước tính, số nào trích từ bản tin khí tượng thủy văn, và cần tự nhìn gì khi qua cầu, qua cống.">
+<title>Số liệu trong caMap từ đâu ra – caMap</title>
+<script>
+// Theme before the first paint, so that night never flashes white. Same rule as themeFor() in js/store.js.
+(function () {
+  var theme = "auto";
+  try {
+    var s = JSON.parse(localStorage.getItem("camap.settings")) || {};
+    if (/^(auto|day|sun|night)$/.test(s.theme)) theme = s.theme;
+    else if (s.night === "on") theme = "night";
+    else if (s.night === "off") theme = "day";
+  } catch (e) { /* private mode or broken data: automatic */ }
+  if (theme === "auto") {
+    var h = (new Date().getUTCHours() + 7) % 24; // Vietnam time
+    theme = h >= 18 || h < 6 ? "night" : "day";
+  }
+  document.documentElement.setAttribute("data-theme", theme);
+  document.querySelector('meta[name="theme-color"]').content = { day: "#ffffff", sun: "#ffffff", night: "#131517" }[theme];
+})();
+</script>
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/page.css">
+</head>
+<body>
+<header><a class="btn big" id="to-map" href="./"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5 8 12l7 7"/></svg>Về bản đồ</a></header>
+
+<main>
+<h1>Số liệu trong caMap từ đâu ra</h1>
+<p>caMap là app độc lập, không đại diện cho cơ quan nhà nước nào.</p>
+<p>Độ hở cầu, giờ chờ con nước, tình trạng cống và giờ tới nơi là số do <b>caMap ước tính</b>, suy ra từ những thông tin đang có. <b>Đây không phải dự báo thủy văn và không phải thông báo chính thức.</b></p>
+<div class="note"><span class="disc warn"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2 1.8 20.5h20.4Z"/><path d="M12 9.5v5M12 17.6v.1"/></svg></span>
+  <p>Tới cầu, tới cống, bạn phải tự quan sát, hỏi người trực cống và làm theo báo hiệu đường thủy. Thấy ngoài sông khác với trong app thì tin cái bạn đang thấy.</p></div>
+
+<h2>Số nào của caMap, số nào của cơ quan nhà nước</h2>
+<table role="table">
+  <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Bạn thấy</th><th role="columnheader" scope="col">Từ đâu ra</th><th role="columnheader" scope="col">Cần nhớ</th></tr></thead>
+  <tbody role="rowgroup">
+    <tr role="row"><th role="rowheader" scope="row">Độ hở cầu, “dư 3,4 m”</th><td role="cell" data-h="Từ đâu ra">caMap tính: chiều cao gầm cầu, chỉnh theo con nước ước tính, trừ chiều cao ghe bạn nhập, rồi trừ thêm khoảng dư an toàn (để sẵn 0,5 m, đổi được trong Cài đặt)</td><td role="cell" data-h="Cần nhớ">Phần lớn cầu chưa có số đo công bố. caMap đoán theo loại cầu và ghi “ước tính” hoặc “chưa ai đo”</td></tr>
+    <tr role="row"><th role="rowheader" scope="row">Giờ chờ con nước</th><td role="cell" data-h="Từ đâu ra">caMap ước tính con nước bằng cách tính riêng, có chỉnh theo bản tin mới nhất khi có</td><td role="cell" data-h="Cần nhớ">Chỉ dùng để gợi ý tuyến. Nước thật có thể cao hơn hoặc thấp hơn</td></tr>
+    <tr role="row"><th role="rowheader" scope="row">Cống đóng, mở</th><td role="cell" data-h="Từ đâu ra">caMap suy ra từ quy tắc vận hành, thông báo thu thập được, con nước ước tính và số đo mặn</td><td role="cell" data-h="Cần nhớ">caMap không nhận tin trực tiếp từ người trực cống. Nên gọi hỏi trước</td></tr>
+    <tr role="row"><th role="rowheader" scope="row">Giờ tới nơi</th><td role="cell" data-h="Từ đâu ra">caMap tính từ đường dài và tốc độ ghe bạn nhập, cộng giờ chờ nếu có. Đang đi thì tính lại theo tốc độ thật của ghe</td><td role="cell" data-h="Cần nhớ">Chưa tính gió, dòng chảy, đông ghe</td></tr>
+    <tr role="row"><th role="rowheader" scope="row">Độ sâu, chỗ cạn</th><td role="cell" data-h="Từ đâu ra">caMap <b>chưa kiểm tra</b></td><td role="cell" data-h="Cần nhớ">Tự dò, nhất là lúc nước ròng</td></tr>
+    <tr role="row"><th role="rowheader" scope="row">Lớp Mực nước, Độ mặn</th><td role="cell" data-h="Từ đâu ra">Trích nguyên văn bản tin của cơ quan khí tượng thủy văn, có tên nguồn, ngày phát hành và link</td><td role="cell" data-h="Cần nhớ">Không phải số caMap tính. Bản tin có thể đã cũ, nhớ xem ngày</td></tr>
+    <tr role="row"><th role="rowheader" scope="row">Bản đồ sông, rạch, tên bến</th><td role="cell" data-h="Từ đâu ra">© OpenStreetMap và cộng đồng đóng góp, giấy phép ODbL</td><td role="cell" data-h="Cần nhớ">Có chỗ thiếu hoặc đã đổi</td></tr>
+  </tbody>
+</table>
+<p>Khi mất mạng hoặc máy chủ không trả lời, app không tính con nước mà lấy mức nước cao để tính độ hở cầu.</p>
+
+<h2>Khi qua cầu, qua cống</h2>
+<ul>
+  <li>Chạy chậm lại, tự ngó khoảng hở trước khi chui cầu.</li>
+  <li>Nhìn thước nước và biển báo ở cầu, nếu có.</li>
+  <li>Cống ghi “có thể đóng” hoặc “chưa rõ” thì gọi hỏi hoặc dừng chờ, đừng chạy thẳng vô.</li>
+  <li>Cần tin về nước lớn, bão, mặn thì xem bản tin của cơ quan khí tượng thủy văn, đừng dựa vào caMap.</li>
+</ul>
+
+<h2>Thấy số sai</h2>
+<p>Bấm “Không qua được” hoặc “Tuyến sai” trong caMap bản web để báo: ở thẻ của cầu, cống, hoặc ở cuối tấm tuyến đường. Báo cáo không tự đổi số liệu ngay, người làm app xem lại rồi mới sửa.</p>
+
+<h2>Nguồn</h2>
+<h3>Mực nước, độ mặn</h3>
+<p>Trích từ bản tin của:</p>
+<ul>
+  <li><a href="https://kttv.gov.vn" target="_blank" rel="noopener noreferrer">Trung tâm Dự báo KTTV quốc gia</a></li>
+  <li><a href="https://kttvnb.vn" target="_blank" rel="noopener noreferrer">Đài KTTV khu vực Nam Bộ</a></li>
+  <li>Đài KTTV tỉnh An Giang, đăng trên <a href="https://angiang.gov.vn" target="_blank" rel="noopener noreferrer">cổng thông tin An Giang</a></li>
+</ul>
+<h3>Con nước ước tính</h3>
+<p>caMap tự tính từ số đo mực nước biển ở Vũng Tàu do <a href="https://uhslc.soest.hawaii.edu" target="_blank" rel="noopener noreferrer">Trung tâm Mực nước biển, Đại học Hawaii (UHSLC)</a> công bố, rồi chỉnh theo các bản tin ở trên.</p>
+<h3>Chiều cao cầu</h3>
+<p>Số công bố lấy từ thông báo luồng của cơ quan quản lý đường thủy phía Nam (<a href="https://www.cv3.gov.vn" target="_blank" rel="noopener noreferrer">cv3.gov.vn</a>), hồ sơ dự án và báo chí. Những cầu còn lại là số caMap đoán.</p>
+<h3>Cống</h3>
+<p>Quy tắc vận hành và thông báo lấy từ văn bản, báo chí đã đăng. Thẻ của từng cống có link “Nguồn thông tin” khi có.</p>
+<h3>Bản đồ và đường sông</h3>
+<p>Dữ liệu © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">cộng đồng đóng góp OpenStreetMap</a>, theo giấy phép <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener noreferrer">ODbL 1.0</a>. Phần làm từ OpenStreetMap: bản đồ nền, sông rạch và mạng đường sông để tìm đường, bề rộng sông, vị trí và loại cầu, bến phà, chợ, địa danh trong phần tìm kiếm, vị trí của nhiều cống.</p>
+<p>Phần không lấy từ OpenStreetMap: chiều cao cầu, quy tắc và tình trạng cống, con nước, số trong bản tin KTTV, nhãn Hoàng Sa và Trường Sa (Wikidata, Wikipedia).</p>
+</main>
+<script>
+// Opened from the app: the map with its trip is still in the other tab, so close this one. Otherwise the link opens the map.
+document.getElementById("to-map").addEventListener("click", function (e) {
+  if (!window.opener) return;
+  e.preventDefault();
+  window.close();
+  setTimeout(function () { location.href = "./"; }, 300);
+});
+</script>
+</body>
+</html>
