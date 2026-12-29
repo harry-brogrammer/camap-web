@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="day" class="page">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<title>Bản đồ các sông, kênh miền Tây và TP.HCM</title>
+<meta name="description" content="Danh sách sông, kênh miền Tây và TP.HCM có trang riêng: hình vẽ, chiều cao cầu đã công bố, ngã rẽ theo từng cây số, bến phà và chợ dọc bờ.">
+<link rel="canonical" href="https://camap.taolaolab.com/duong-song/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="caMap">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:title" content="Bản đồ các sông, kênh miền Tây và TP.HCM">
+<meta property="og:description" content="Danh sách sông, kênh miền Tây và TP.HCM có trang riêng: hình vẽ, chiều cao cầu đã công bố, ngã rẽ theo từng cây số, bến phà và chợ dọc bờ.">
+<meta property="og:url" content="https://camap.taolaolab.com/duong-song/">
+<meta property="og:image" content="https://camap.taolaolab.com/og/camap.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Bản đồ đường sông", "item": "https://camap.taolaolab.com/"}, {"@type": "ListItem", "position": 2, "name": "Sông, kênh"}]}</script>
+<script>
+// Theme before the first paint, so that night never flashes white. Same rule as themeFor() in js/store.js.
+(function () {
+  var theme = "auto";
+  try {
+    var s = JSON.parse(localStorage.getItem("camap.settings")) || {};
+    if (/^(auto|day|sun|night)$/.test(s.theme)) theme = s.theme;
+    else if (s.night === "on") theme = "night";
+    else if (s.night === "off") theme = "day";
+  } catch (e) { /* private mode or broken data: automatic */ }
+  if (theme === "auto") {
+    var h = (new Date().getUTCHours() + 7) % 24; // Vietnam time
+    theme = h >= 18 || h < 6 ? "night" : "day";
+  }
+  document.documentElement.setAttribute("data-theme", theme);
+  document.querySelector('meta[name="theme-color"]').content = { day: "#ffffff", sun: "#ffffff", night: "#131517" }[theme];
+})();
+</script>
+<link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/app.css">
+<link rel="stylesheet" href="/css/page.css">
+<link rel="stylesheet" href="/trang.css">
+</head>
+<body>
+<header><a class="btn big" href="/"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5 8 12l7 7"/></svg>Về bản đồ</a></header>
+<main>
+<nav class="crumbs" aria-label="Đường dẫn"><a href="/">Bản đồ đường sông</a> › <span>Sông, kênh</span></nav>
+<h1>Bản đồ các sông, kênh miền Tây và TP.HCM</h1>
+
+<p>Mỗi trang có hình vẽ con sông, các cầu bắc ngang kèm chiều cao đã công bố, và các ngã rẽ theo từng cây số.</p>
+<p><a class="btn big primary" href="/">Mở bản đồ đường sông</a></p>
+<h2>Sông</h2>
+<ul class="pages"><li><a href="/duong-song/song-cai-lon-cai-be/">Sông Cái Lớn, sông Cái Bé</a><span>Tắc Cậu, Gò Quao, Giồng Riềng, Long Mỹ và ba cống ngăn mặn</span></li><li><a href="/duong-song/song-can-tho/">Sông Cần Thơ</a><span>Ninh Kiều, chợ nổi Cái Răng, Phong Điền</span></li><li><a href="/duong-song/song-hau/">Sông Hậu</a><span>Châu Đốc, Long Xuyên, Cần Thơ, ra biển ở Định An và Trần Đề</span></li><li><a href="/duong-song/song-sai-gon/">Sông Sài Gòn</a><span>Từ ngã ba Nhà Bè qua Thủ Dầu Một lên Dầu Tiếng</span></li><li><a href="/duong-song/song-tien/">Sông Tiền</a><span>Tân Châu, Cao Lãnh, Vĩnh Long, Mỹ Tho và năm nhánh ra biển</span></li><li><a href="/duong-song/song-vam-co-dong/">Sông Vàm Cỏ Đông</a><span>Bến Lức, Đức Hòa, Gò Dầu lên tới biên giới</span></li><li><a href="/duong-song/song-vam-co-tay/">Sông Vàm Cỏ Tây</a><span>Tân An, Tuyên Nhơn, Mộc Hóa, đường vô Đồng Tháp Mười</span></li></ul>
+<h2>Kênh</h2>
+<ul class="pages"><li><a href="/duong-song/kenh-cai-san/">Kênh Cái Sắn</a><span>Từ sông Hậu gần Vàm Cống qua Tân Hiệp xuống Rạch Sỏi</span></li><li><a href="/duong-song/kenh-quan-lo-phung-hiep/">Kênh Quản Lộ – Phụng Hiệp</a><span>Ngã Bảy, Ngã Năm, Phước Long, Cà Mau</span></li><li><a href="/duong-song/kenh-rach-gia-ha-tien/">Kênh Rạch Giá – Hà Tiên</a><span>Qua Sóc Xoài, Hòn Đất, Kiên Lương, hơn 80 km trong đất liền</span></li><li><a href="/duong-song/kenh-rach-gia-long-xuyen/">Kênh Rạch Giá – Long Xuyên</a><span>Kênh Thoại Hà, từ sông Hậu qua Núi Sập tới Rạch Giá</span></li><li><a href="/duong-song/kenh-te-kenh-doi/">Kênh Tẻ – kênh Đôi</a><span>Từ sông Sài Gòn ở Tân Thuận qua Bến Lức, khoảng 13 km</span></li><li><a href="/duong-song/kenh-xa-no/">Kênh Xà No</a><span>Từ sông Cần Thơ xuống Vị Thanh, khoảng 40 km</span></li></ul>
+<p>Bản đồ caMap có gần 1.500 sông, kênh, rạch có tên ở miền Tây, TP.HCM và vùng lân cận. Ở đây chỉ có những con đã đủ thông tin để viết. Sông rạch khác thì tìm tên ngay trên <a href="/">bản đồ</a>.</p>
+
+
+<footer>
+<p>Sửa lần cuối <time datetime="2026-12-28">28/12/2026</time>. caMap là app độc lập, không đại diện cho cơ quan nhà nước nào. <a href="/du-lieu.html">Số liệu trong caMap từ đâu ra</a></p>
+<p>Sông, kênh, vị trí cầu: © <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap</a> và cộng đồng đóng góp, giấy phép <a href="https://opendatacommons.org/licenses/odbl/1-0/" rel="noopener">ODbL 1.0</a>.</p>
+</footer>
+</main>
+</body>
+</html>

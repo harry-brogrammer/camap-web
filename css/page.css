@@ -1,0 +1,35 @@
+/* The pages to read (du-lieu.html, privacy.html): plain text on the tokens of app.css. No JavaScript needed. */
+
+.page, .page body { height: auto; overflow: visible; }
+.page body { min-height: 100vh; font: var(--t-item); line-height: 1.5; text-wrap: pretty; }
+.page header, .page main { max-width: 760px; margin: 0 auto; padding: 0 calc(var(--space-5) + var(--safe-right)) 0 calc(var(--space-5) + var(--safe-left)); }
+.page header { padding-top: calc(var(--space-3) + var(--safe-top)); }
+.page main { padding-bottom: calc(var(--space-8) * 2 + var(--safe-bottom)); overflow-wrap: break-word; }
+
+.page h1 { margin: var(--space-5) 0 var(--space-3); font: var(--t-display); text-wrap: balance; }
+.page h2 { margin: var(--space-8) 0 var(--space-2); font: var(--t-title); }
+.page h3 { margin: var(--space-5) 0 var(--space-1); font: var(--t-head); }
+.page p + p, .page ul + p, .page table + p { margin-top: var(--space-3); }
+.page ul { display: grid; gap: var(--space-2); padding-left: var(--space-5); list-style: disc; }
+.page p + ul { margin-top: var(--space-1); }
+.page .btn svg { width: 20px; height: 20px; }
+.page .note { margin: var(--space-4) 0; padding: var(--space-4); column-gap: var(--space-3); border-radius: var(--radius-card); background: var(--surface-low); }
+.page li > a { display: inline-block; padding: var(--space-3) 0; margin: calc(-1 * var(--space-2)) 0; } /* a list of links: a thumb's height each */
+
+/* A table where there is room, otherwise one block per row with the head of each column in front of it */
+.page table { width: 100%; border-collapse: collapse; }
+.page :is(th, td) { padding: var(--space-3) var(--space-4) var(--space-3) 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.page :is(th, td):last-child { padding-right: 0; }
+.page thead th { color: var(--ink-muted); font: var(--t-label); }
+.page tbody th { width: 26%; }
+@media (max-width: 639px) {
+  .page :is(table, tbody, tbody tr, tbody th, tbody td) { display: block; width: auto; }
+  .page thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .page tbody :is(th, td) { padding: 0; border: 0; }
+  .page tbody tr { padding: var(--space-4) 0; border-bottom: 1px solid var(--line); }
+  .page tbody td { margin-top: var(--space-2); }
+  .page tbody td::before { content: attr(data-h); display: block; color: var(--ink-muted); font: var(--t-body); }
+}
+
+/* What the owner has to fill in. While there is one, the build leaves the page out. */
+.page .todo { background: var(--warn-soft); color: var(--warn); }

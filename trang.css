@@ -1,0 +1,118 @@
+/* The pages made by pages/build_pages.py, on top of app.css and page.css: only tokens of app.css for colours. */
+
+.page main > footer { margin-top: var(--space-8); padding-top: var(--space-4); border-top: 1px solid var(--line); color: var(--ink-muted); font: var(--t-body); }
+.crumbs { margin-top: var(--space-4); color: var(--ink-muted); font: var(--t-body); }
+.crumbs a { display: inline-block; padding: var(--space-2) 0; }
+.page figure { margin: var(--space-4) 0; }
+.page figcaption { margin-top: var(--space-2); color: var(--ink-muted); font: var(--t-body); }
+.page h1 + p { text-wrap: pretty; }
+.page main > p > .btn { margin: var(--space-2) 0; text-decoration: none; }
+
+/* Lists of pages: the name, then one line about it */
+.page ul.pages { padding: 0; list-style: none; gap: 0; }
+.page ul.pages li { padding: var(--space-3) 0; border-bottom: 1px solid var(--line); }
+.page ul.pages li > a { display: block; margin: 0; padding: var(--space-1) 0; }
+.page ul.pages span { display: block; color: var(--ink-muted); font: var(--t-body); }
+
+/* On a phone a row is a block: the short figures stand after their label, on one line */
+@media (max-width: 639px) {
+  .page tbody td { margin-top: var(--space-1); }
+  .page tbody td:empty { display: none; }
+  .page tbody td::before { content: attr(data-h) ": "; display: inline; }
+}
+
+/* The drawing of a river */
+.river-map { display: block; width: 100%; height: auto; border-radius: var(--radius-card); }
+.river-map .land { fill: var(--surface-low); }
+.river-map .small, .river-map .big, .river-map .main, .river-map .lead { fill: none; stroke-linejoin: round; stroke-linecap: round; }
+.river-map .small { stroke: var(--map-water); stroke-width: 1; opacity: .7; }
+.river-map .big { stroke: var(--map-water); stroke-width: 3; }
+.river-map .main { stroke: var(--route); stroke-width: 6; }
+.river-map .lead { stroke: var(--ink); stroke-width: 1; }
+.river-map .scale { stroke-width: 3; }
+.river-map text { fill: var(--ink); font: 500 17px "Be Vietnam Pro", system-ui, sans-serif; }
+.river-map .towns text { text-anchor: middle; paint-order: stroke; stroke: var(--surface-low); stroke-width: 5px; stroke-linejoin: round; }
+.river-map .disc { fill: var(--surface); stroke: var(--ink); stroke-width: 2; }
+.river-map .num { font-size: 14px; text-anchor: middle; }
+.river-map .km { font-size: 14px; }
+@media (max-width: 639px) {
+  .river-map text { font-size: 24px; }
+  .river-map :is(.num, .km) { font-size: 19px; }
+  .river-map .disc { r: 16px; }
+}
+
+/* A long table that can be narrowed down */
+.finder { display: block; margin: var(--space-4) 0; }
+.finder input { width: 100%; }
+.finder label { display: block; margin-bottom: var(--space-2); font: var(--t-head); }
+.finder input[type="search"] { min-height: var(--size-touch); padding: 0 var(--space-3); border: 0; border-radius: var(--radius-chip); background: var(--surface-high); color: var(--ink); font: var(--t-item); }
+.finder [role="status"] { margin-top: var(--space-2); color: var(--ink-muted); font: var(--t-body); }
+.finder [role="status"]:empty { display: none; }
+
+/* Bridge heights by the hundred: on a phone the name and the figure share a line, the rest stands below */
+.heights small { display: block; color: var(--ink-muted); font: var(--t-body); }
+.heights tbody :is(th, td) { scroll-margin-top: var(--space-5); }
+.heights tbody td:last-child { color: var(--ink-muted); font: var(--t-body); }
+.heights :is(th, td):nth-child(2), .heights :is(th, td):nth-child(3) { white-space: nowrap; }
+.heights b { font-weight: 500; }
+.heights tbody tr:has(:target) { background: var(--accent-soft); }
+@media (max-width: 639px) {
+  .page .heights tbody tr { display: grid; grid-template-columns: 1fr auto; column-gap: var(--space-3); padding: var(--space-3) 0; }
+  .page .heights tbody td { margin: 0; }
+  .page .heights tbody td:nth-child(2) { text-align: right; }
+  .page .heights tbody td:nth-child(2)::before { content: none; }
+  .page .heights tbody td:nth-child(3) { grid-column: 2; grid-row: 2; text-align: right; font: var(--t-body); }
+  .page .heights tbody td:nth-child(3)::before { content: "ngang "; }
+  .page .heights tbody th { grid-row: 1 / span 2; }
+  .page .heights tbody td:nth-child(4) { grid-column: 1 / -1; margin-top: var(--space-1); }
+  .page .heights tbody td:nth-child(4)::before { content: none; }
+}
+@media (min-width: 640px) {
+  .page .heights tbody th { width: 32%; }
+  .page ul.jump { grid-template-columns: 1fr 1fr; column-gap: var(--space-5); }
+}
+
+/* National waterways: the net on the drawing, the small table of classes, the list of routes */
+.river-map.net .main { stroke-width: 4; }
+.routes b, .mini b { font-weight: 500; }
+.routes :is(th, td):nth-child(3) { white-space: nowrap; }
+.page .routes ul { gap: var(--space-1); padding: 0; list-style: none; }
+@media (max-width: 639px) {
+  .page .mini { display: table; width: 100%; }
+  .page .mini thead { display: table-header-group; position: static; width: auto; height: auto; overflow: visible; clip-path: none; }
+  .page .mini tbody { display: table-row-group; }
+  .page .mini tbody tr { display: table-row; }
+  .page .mini tbody :is(th, td) { display: table-cell; width: auto; margin: 0; padding: var(--space-3) var(--space-2) var(--space-3) 0; border-bottom: 1px solid var(--line); }
+  .page .mini tbody td::before { content: none; }
+  .page .routes tbody tr { display: grid; grid-template-columns: 1fr auto; column-gap: var(--space-3); padding: var(--space-3) 0; }
+  .page .routes tbody td { grid-column: 1 / -1; margin: 0; }
+  .page .routes tbody td::before { content: none; }
+  .page .routes tbody td:nth-child(2) { color: var(--ink-muted); font: var(--t-body); }
+  .page .routes tbody td:nth-child(3) { grid-column: 2; grid-row: 1; }
+  .page .routes tbody td:nth-child(4) { margin-top: var(--space-1); font: var(--t-body); }
+}
+
+/* /app/, the page that introduces caMap: wider than a page to read, with pictures of the app */
+@media (min-width: 900px) { .landing :is(header, main) { max-width: 1040px; } }
+.landing main > :is(p, ul, h3, footer) { max-width: 720px; }
+.shot { display: block; width: 100%; max-width: 300px; height: auto; border-radius: var(--radius-sheet); box-shadow: var(--shadow-map); }
+.landing .lead { font: var(--t-search); }
+.landing .actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-5); padding: 0; }
+.landing .actions .btn { text-decoration: none; }
+.landing .small { margin-top: var(--space-3); color: var(--ink-muted); font: var(--t-body); }
+.landing :is(.hero, .split) { display: grid; gap: var(--space-8); justify-items: center; }
+.landing :is(.hero, .split) > div { justify-self: stretch; }
+.landing .steps { display: grid; gap: var(--space-8); margin: var(--space-4) 0 0; padding: 0; list-style: none; }
+.landing .steps li { display: grid; gap: var(--space-2); justify-items: center; align-content: start; }
+.landing .steps li > :not(.shot) { justify-self: stretch; margin: 0; }
+.landing .steps .shot { margin-top: var(--space-3); }
+.landing .cards { display: grid; gap: var(--space-3); margin: var(--space-4) 0; }
+.landing .cards section { padding: var(--space-4); border-radius: var(--radius-card); background: var(--surface-low); }
+.landing .cards h3 { margin-top: 0; }
+.landing b { font-weight: 500; }
+@media (min-width: 760px) {
+  .landing :is(.hero, .split) { grid-template-columns: minmax(0, 1fr) 300px; align-items: center; column-gap: var(--space-8); }
+  .landing .split { margin-top: var(--space-8); }
+  .landing .steps, .landing .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-5); }
+  .landing .steps li { grid-template-rows: subgrid; grid-row: span 3; justify-items: start; }
+}

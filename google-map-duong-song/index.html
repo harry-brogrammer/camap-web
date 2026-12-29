@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="day" class="page">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<title>Google Map đường sông: có chỉ đường cho ghe, thuyền không?</title>
+<meta name="description" content="Google Maps chưa có kiểu đi bằng ghe, thuyền. Kết quả thử ba chuyến ở Cần Thơ, Vị Thanh, TP.HCM ngày 28/12/2026 và cách tìm đường theo sông.">
+<link rel="canonical" href="https://camap.taolaolab.com/google-map-duong-song/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="caMap">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:title" content="Google Maps có chỉ đường sông không?">
+<meta property="og:description" content="Google Maps chưa có kiểu đi bằng ghe, thuyền. Kết quả thử ba chuyến ở Cần Thơ, Vị Thanh, TP.HCM ngày 28/12/2026 và cách tìm đường theo sông.">
+<meta property="og:url" content="https://camap.taolaolab.com/google-map-duong-song/">
+<meta property="og:image" content="https://camap.taolaolab.com/og/google-map-duong-song.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Bản đồ đường sông", "item": "https://camap.taolaolab.com/"}, {"@type": "ListItem", "position": 2, "name": "Google Maps có chỉ đường sông không?"}]}</script>
+<script>
+// Theme before the first paint, so that night never flashes white. Same rule as themeFor() in js/store.js.
+(function () {
+  var theme = "auto";
+  try {
+    var s = JSON.parse(localStorage.getItem("camap.settings")) || {};
+    if (/^(auto|day|sun|night)$/.test(s.theme)) theme = s.theme;
+    else if (s.night === "on") theme = "night";
+    else if (s.night === "off") theme = "day";
+  } catch (e) { /* private mode or broken data: automatic */ }
+  if (theme === "auto") {
+    var h = (new Date().getUTCHours() + 7) % 24; // Vietnam time
+    theme = h >= 18 || h < 6 ? "night" : "day";
+  }
+  document.documentElement.setAttribute("data-theme", theme);
+  document.querySelector('meta[name="theme-color"]').content = { day: "#ffffff", sun: "#ffffff", night: "#131517" }[theme];
+})();
+</script>
+<link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/app.css">
+<link rel="stylesheet" href="/css/page.css">
+<link rel="stylesheet" href="/trang.css">
+</head>
+<body>
+<header><a class="btn big" href="/"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5 8 12l7 7"/></svg>Về bản đồ</a></header>
+<main>
+<nav class="crumbs" aria-label="Đường dẫn"><a href="/">Bản đồ đường sông</a> › <span>Google Maps có chỉ đường sông không?</span></nav>
+<h1>Google Maps có chỉ đường sông không?</h1>
+
+<p>Không. Google Maps chưa có kiểu đi bằng ghe, xuồng hay thuyền riêng, nên hỏi đường từ bến này qua bến kia thì nó chỉ đường bộ. Nó chỉ vẽ đường trên sông khi chỗ đó có tàu khách chạy theo giờ, hoặc có phà cho xe qua.</p>
+<p>caMap thử ngày 28/12/2026 trên Google Maps bản web, mở bằng máy tính. Google có thể đổi sau ngày đó, và app trên điện thoại có thể khác chút đỉnh.</p>
+<h2>Hỏi đường ba chuyến thì ra gì</h2>
+<table role="table" class="wide"><thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Chuyến</th><th role="columnheader" scope="col">Google Maps chỉ</th><th role="columnheader" scope="col">caMap chỉ</th></tr></thead><tbody role="rowgroup"><tr role="row"><th role="rowheader" scope="row">Bến Ninh Kiều – chợ nổi Cái Răng</th><td role="cell" data-h="Google Maps chỉ">Đi xe theo đường 30 Tháng 4, 6,7 km, 17 phút</td><td role="cell" data-h="caMap chỉ">7,1&nbsp;km, theo sông Cần Thơ. <a href="/?from=105.78757,10.03153&amp;fl=B%E1%BA%BFn%20Ninh%20Ki%E1%BB%81u&amp;to=105.74375,10.00108&amp;tl=Ch%E1%BB%A3%20n%E1%BB%95i%20C%C3%A1i%20R%C4%83ng&amp;v=xuong">Mở chuyến này</a></td></tr><tr role="row"><th role="rowheader" scope="row">Bến Ninh Kiều – Vị Thanh</th><td role="cell" data-h="Google Maps chỉ">Đi xe theo quốc lộ 61C, 50,5 km, 1 giờ 14 phút</td><td role="cell" data-h="caMap chỉ">47,6&nbsp;km, theo sông Cần Thơ, kênh Xà No. <a href="/?from=105.78757,10.03153&amp;fl=B%E1%BA%BFn%20Ninh%20Ki%E1%BB%81u&amp;to=105.46642,9.78289&amp;tl=V%E1%BB%8B%20Thanh&amp;v=ghe">Mở chuyến này</a></td></tr><tr role="row"><th role="rowheader" scope="row">Bến Bạch Đằng – bến Linh Đông, TP.HCM</th><td role="cell" data-h="Google Maps chỉ">Có đường trên sông Sài Gòn, vì chỗ này có tàu Saigon Waterbus: 52 phút, vé 15.000 đồng</td><td role="cell" data-h="caMap chỉ">12,3&nbsp;km, theo sông Sài Gòn. <a href="/?from=106.70728,10.77523&amp;fl=B%E1%BA%BFn%20B%E1%BA%A1ch%20%C4%90%E1%BA%B1ng&amp;to=106.74641,10.83496&amp;tl=B%E1%BA%BFn%20Linh%20%C4%90%C3%B4ng&amp;v=ghe">Mở chuyến này</a></td></tr></tbody></table>
+<p>Ở chuyến Ninh Kiều – Cái Răng, các kiểu đi hiện ra là lái xe, phương tiện công cộng và đi bộ, còn xe đạp với máy bay thì có nút mà không có đường. <a href="https://support.google.com/maps/answer/144339?hl=vi" rel="noopener">Trang trợ giúp của Google</a> kể thêm đi chung xe và xe mô tô, không nhắc tới ghe thuyền.</p>
+<p>Chuyến Bạch Đằng – Linh Đông có đường trên sông vì Saigon Waterbus chạy theo tuyến, theo giờ. Google xếp nó vô phương tiện công cộng, chung với xe buýt. Muốn tự lái ghe đi khúc đó thì vẫn không có kiểu đi nào để chọn.</p>
+<p>Còn phà thì nằm trong đường xe. Hỏi đường đi xe qua sông Cổ Chiên ở Vĩnh Long, Google vẽ đường theo quốc lộ 57 rồi báo tuyến có qua phà.</p>
+<figure><svg class="river-map" viewBox="0 0 720 586" role="img" aria-labelledby="map-t map-d"><title id="map-t">Đường sông từ Ninh Kiều xuống Vị Thanh</title><desc id="map-d">Đường đi theo sông Cần Thơ từ bến Ninh Kiều rồi rẽ vô kênh Xà No xuống Vị Thanh ở phía tây nam.</desc><rect width="720" height="586" class="land"/><path d="M515 15l20 -12l10 -3l2 8l-4 9l-6 9l11 32M432 6l32 -1l48 6l3 4M710 498l-22 8M688 506l-23 8M665 514l-61 23M604 537l-10 3M594 540l-8 3M586 543l-5 2M581 545l-17 6M564 551l-18 6M546 557l-18 6M528 563l-49 19l-86 43M564 551l14 23M578 574l14 22M698 574l-42 90M638 375l17 30l50 55l24 29l-109 -24l-110 1M715 318l-39 28M676 346l-38 29M638 375l-35 26l-36 19l-32 10l-42 9M493 439l-94 16M634 307l3 1l4 -2l0 -4l7 0l3 -9l12 -9l7 4l10 0l7 -6l6 -2l1 -2M694 278l6 1l6 -6M601 295l2 -1l2 1l2 10l11 1l3 7l3 -1l2 -6l6 -1l2 2M634 307l-1 4l7 4l3 6l7 5l3 6l4 2l5 6l4 -4l6 2l4 8M554 569l3 8l-47 28M554 569l-8 -12M674 538l-14 13M660 551l-20 18M640 569l-32 17l-15 -22M498 280l-6 3l-7 -6l-25 6l-12 -3l0 8l-12 9l-4 13l-5 7l-25 -37l-27 -29M581 545l12 19M621 549l19 20M640 569l11 17M674 538l14 -32M674 538l-6 -10M668 528l-2 -4l-1 -10M638 375l-40 -76M548 241l29 -11M600 311l-2 -12M598 299l3 -4M600 294l-7 -5l2 -14l-11 -4l-2 -3l0 -9l-4 -10l2 -7l-5 -8l2 -4M399 455l1 -92l28 -39l1 -1l4 6l30 55M463 384l30 55M493 439l17 27M510 466l26 41M536 507l9 15M545 522l9 14M555 537l9 14M668 528l-18 7M650 535l-29 14M621 549l-17 9M604 558l-11 6M593 564l-15 10M533 344l6 -7l-4 -6l-1 -7l15 -7l1 -3l-6 -6l1 -13l-7 -28M498 280l7 -13M507 266l13 -4l10 5l8 0M604 537l-5 -9M599 528l-6 -18M593 510l-3 -10M528 563l-4 -7M524 556l-5 -8M519 548l-3 -7M516 541l-3 -8l-6 -8M507 525l-18 -15M524 556l8 -5M532 551l6 -4M538 547l17 -10M536 507l-15 10M521 517l-14 8M507 525l-44 29M545 522l21 -13M566 509l24 -9M590 500l37 -6l16 -6M706 273l-62 -19l-17 -1l-3 -10l-4 -1l-3 -5l1 -5l11 -2l40 13l56 15l-19 15M577 230l13 -2l6 -9l11 -1l2 -3l-2 -9l1 -4l9 -4M617 198l4 3l12 2l10 3l4 -6M617 198l-2 -4l-7 -4l-1 -6l2 -8l-6 -4l-6 -13l0 -4l6 -5l-6 -9l3 -16l1 -2l7 -1M608 122l-9 -12l-4 -8M695 155l-19 -20M676 135l-18 -16l-1 -22l-3 2l-3 -1l-2 -6l-2 3l-2 0l-10 -2M684 159l-15 -11l-22 2l-13 5M634 155l-6 0l-2 -3l-1 -6l-10 -3l0 -15l-7 -6M645 132l0 -2l-6 -3l-14 -5l-2 -5l-5 -5l2 -7M697 156l2 -9l6 -2l18 -10l3 -9l-1 -7l18 -9M647 200l50 -9l5 -11l10 -11l3 -10l8 -2l3 -4l22 -17l12 -3M676 135l22 -8l5 -6l2 -12l7 -15l12 -9M634 155l-1 3l-4 1l2 2l8 1l1 8l-2 2l4 4l1 8l4 6l0 10M600 294l1 -4l6 -3l3 2l1 4l9 -2l5 6l8 -3l5 4l2 -10l3 -3l1 -7l6 1l22 -9l22 8M503 83l8 1l3 -6l7 0l11 -6l9 -10l7 -4M667 65l12 12M507 266l-1 -3l-3 -2l1 -3l-3 -3l-2 -7l5 -61l12 -10l5 1M66 80l-26 -44l-37 80M177 14l-21 -8l-46 -5l-14 10M247 248l53 -67l23 -10l5 -1l19 -12l15 -7M301 33l-26 25M175 94l60 -49l12 -1l10 7l18 7M275 58l15 2l15 7l12 0l5 5l13 2l5 5M243 134l21 -43l11 -33M243 134l-86 -40l-21 -6M136 88l-21 -5M136 38l-21 45M115 83l-14 33M101 116l-5 6l-26 56l-99 140l-8 16M158 25l-22 13M136 38l-70 42M66 80l-65 38M159 129l-20 -8l-16 -3l-6 3l-16 -5M24 379l2 3l6 0l2 1l-14 16M20 399l-10 11M491 44l1 4l-2 2l4 2l-2 3l3 2l-3 2l0 4l-2 3M66 80l13 23M455 65l9 4l3 0l4 -4l2 1l2 -3l3 2l5 -2l4 3l3 0M490 66l12 12l1 5M147 66l-11 22M432 6l1 3l-5 11l2 18l-6 3l2 7l11 8l2 8l-3 10l-7 13l7 12l7 7l2 8l3 4M330 139l28 9l4 3M362 151l8 4M370 155l16 2l10 -7M396 150l13 -14M409 136l22 -1l3 -8l-11 -7l-18 -19l-7 -15M493 182l-5 -3l-1 -6l-13 1l1 -13l-4 0M505 267l-7 -1l-3 8l-3 0l-1 -3l-12 -1M479 270l-1 -2l4 -3l1 -3l-5 -10l1 -16l-3 -2l-2 -8l1 -9l-4 -5l-16 -38M432 6l-2 -2l3 -4l-4 -3M630 41l3 -2l2 1l2 -3l13 0l10 -5l14 14M372 459l-65 -60M307 399l-49 -45M271 342l43 51l0 3M284 331l24 30M298 319l22 30M311 307l-64 -59M311 307l22 30M337 285l23 32M399 455l-1 39l-67 80l-42 29M487 20l13 1l11 -6l4 0M463 384l11 -44l-2 -17l5 -6l-1 -6l5 -3l1 -5l3 -1l0 -3l3 1l8 -6l3 -8l-1 -6M364 260l37 56l7 3l16 2M307 399l7 -3M314 396l2 2l17 4l10 -5l18 -19l2 -4l9 -1l7 -5l2 -3l12 -5l2 -5l3 -3l-1 -5l8 -3l0 -7l13 -8l6 -8M394 9l-6 6l-2 7l2 8l0 16l10 7l4 9l-4 24M447 124l1 -6M448 118l3 -5l-1 -7l10 -7l0 -5l8 -2l3 2l3 -1l2 5l6 -2l4 -5l7 3l1 -5l2 0l2 4l4 -1M502 92l0 -7l1 -2M399 455l-27 4M372 459l-106 19l-7 7l-45 67M214 552l-33 49M554 536l21 -14M575 522l18 -12M584 538l15 -10M599 528l25 -16l9 1M566 509l9 13M575 522l9 16M584 538l2 5M604 558l-10 -18M554 569l-41 24M519 548l10 -4M529 544l6 -3M524 536l5 8M529 544l3 7M530 532l-6 4M524 536l-8 5M538 547l-3 -6M535 541l-5 -9M529 531l-8 -14M545 522l-16 9M153 237l-24 26l-68 84M247 248l-44 40M203 288l-16 18M1 118l-7 4M1 118l-17 31M10 410l-8 -1l-2 -2l-1 -7l-6 -1l-3 2l-1 10l-11 3l-8 5l-3 0l-5 -4l2 -6l-1 -3l-19 0l-4 2l-1 3l1 3l6 4l1 3l-9 14l-12 1M355 106l1 6l3 3l1 8l4 4l3 -3l14 0l0 4l4 0l3 -3l4 -1l17 12M247 248l-57 -53M190 195l-42 -40M548 58l4 3l5 -2l5 8l7 2l3 9l7 8l0 6l9 13M650 535l10 16M538 267l5 -11l-4 -9l9 -6M548 241l1 -7l-2 -6l-8 -9l1 -10l5 -9l2 -11l10 -3l10 -8l-1 -11l8 -7l6 -20l-1 -6l-6 -6M24 379l-8 -6l-6 1l-3 3l3 14l10 8M340 79l10 -4l3 6l3 1l9 -6l6 -2l15 4l7 9l5 -1M502 92l16 29l10 8M214 552l1 9l-3 6l2 22l-2 1l0 6l5 11l2 14l-3 3l0 4l-10 2l-4 4M340 223l18 -8l2 -13l7 -6l3 0l2 2l5 0l1 -3l6 -2l3 -5l4 -2l3 -13l-2 -4l3 -7l-3 -4l5 -5l-1 -3M350 272l23 35M323 296l21 31M30 369l-1 7l-5 3M10 410l-65 56M521 178l5 7l-5 4l0 3l2 3M243 134l29 16l11 -2l9 5l6 1l24 -7l8 -4l0 -4M289 106l2 -1l9 12l14 9l6 -3l2 2M322 125l1 3l9 5l-2 6M322 125l7 -37l3 -5l3 0l5 -4M281 128l9 4l26 2l14 5M329 211l5 -5l6 -2l6 -5l24 -44M416 214l63 56M521 178l1 -4l-2 -8l4 0l1 -3l-5 -9l2 -6l-2 -4M29 470l-16 39l-15 4M187 306l-9 10M178 316l-42 43M136 359l-15 18l-20 31l-60 54l-12 7M168 373l-32 -14M176 368l-18 -19M209 347l-31 -31M178 316l-3 -4M270 343l-67 -55M203 288l-50 -51M153 237l-15 -15l-4 -8l-10 -4M243 134l-53 61M190 195l-37 42M222 339l-35 -33M187 306l-7 -6M33 552l3 3l29 9" class="small"/><path d="M209 18l-145 324l-11 18l-19 23M196 3l-38 22M434 127l14 -3l8 12l20 8M545 0l0 -3l2 -3l11 1l20 -1l10 -4l10 -7l2 -10M679 12l13 20M692 32l26 29l6 24M674 46l18 -14M46 540l-20 18l-30 15" class="big"/><path d="M674 46l-4 4l-2 8l-2 6l-3 3l-4 1l-14 2l-3 1l-2 4l-1 7l-4 11l-5 6l-7 5l-4 1l-16 -5l-16 5l-4 4l-3 9l-3 6l-4 4l-11 1l-18 -2l-11 -1l-5 3l-1 1l-3 12l-4 2l-10 -2l-10 1l-8 -3l-2 0l-6 3l-8 1l-17 25l-19 25l-394 346" class="main"/><g class="towns"><text x="576" y="47">Bến Ninh Kiều</text><text x="638" y="135">Cái Răng</text><text x="504" y="114">Phong Điền</text><text x="407" y="292">Một Ngàn</text><text x="327" y="363">Bảy Ngàn</text><text x="129" y="534">Vị Thanh</text></g><path d="M24 570h88" class="lead scale"/><text x="24" y="562" class="km">5 km</text></svg><figcaption>Chuyến Ninh Kiều – Vị Thanh theo đường sông. Google Maps chỉ đường xe, không có đường này. Bản đồ © <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap</a> và cộng đồng đóng góp.</figcaption></figure>
+<h2>Cầu, cống và tên kênh trên Google Maps</h2>
+<ul>
+<li>Cầu: bấm vô cầu Quang Trung ở Cần Thơ thì có địa chỉ và hình, không có chiều cao gầm cầu.</li>
+<li>Cống: cống Cái Lớn, cống Cái Bé có tên trên bản đồ nhưng được xếp loại là cầu và ghi mở cả ngày. Dòng đó không nói gì về cửa cống, đừng dựa vô để canh giờ qua. Cách hỏi lịch cống nằm ở trang <a href="/cong-ngan-man/">cống ngăn mặn, âu thuyền</a>.</li>
+<li>Tên kênh: sông lớn thì có tên. Kênh Xà No phải phóng to mới hiện, ghi là “kênh Xáng Xà No”. Kênh nhỏ thì phần lớn là vệt xanh không tên.</li>
+</ul>
+<h2>Đi ghe thì Google Maps vẫn xài được việc gì</h2>
+<ul>
+<li>Coi mình đang ở khúc sông nào. Chấm xanh dương là chỗ bạn đang đứng, vòng xanh nhạt quanh chấm nghĩa là máy chưa chắc vị trí (<a href="https://support.google.com/maps/answer/2839911?hl=vi" rel="noopener">trợ giúp Google</a>).</li>
+<li>Coi hình vệ tinh. Ở chợ nổi Cái Răng phóng to thấy được cả ghe trên sông. Hình chụp từ trước nên cồn, bè, cầu mới có thể khác.</li>
+<li>Tải sẵn một vùng để coi khi mất mạng. Lúc đó Google chỉ còn chỉ đường lái xe (<a href="https://support.google.com/maps/answer/6291838?hl=vi" rel="noopener">trợ giúp Google</a>).</li>
+<li>Tìm chợ, bến, đường bộ gần chỗ ghé.</li>
+</ul>
+<h2>caMap khác chỗ nào</h2>
+<p>caMap tìm đường theo sông, kênh, rạch. Bạn chọn xuồng, ghe hay sà lan, nhập chiều cao và bề rộng, nó lựa đường theo cỡ ghe đó rồi kể ra các cây cầu, cái cống phải qua. Xài trên web, miễn phí, không cần tài khoản.</p>
+<p>Chỗ caMap còn yếu:</p>
+<ul>
+<li>Chưa kiểm tra độ sâu. Chỗ cạn phải tự dò, nhất là lúc nước ròng.</li>
+<li>Phần lớn cầu chưa có số đo công bố, caMap phải ước tính. Cầu đã có số thì coi ở <a href="/tinh-khong-cau/">bảng tĩnh không cầu</a>, tức khoảng hở từ mặt nước lên gầm cầu.</li>
+<li>Không biết cống đang đóng hay mở, trạng thái trên bản đồ là đoán theo quy tắc và thông báo cũ.</li>
+<li>Chỉ có miền Tây, TP.HCM và mấy tỉnh kế bên. Ra khỏi vùng đó là không có đường.</li>
+<li>Đây là app độc lập, không phải của cơ quan đường thủy.</li>
+</ul>
+<p>Đường sông của caMap vẽ từ OpenStreetMap, có chỗ thiếu hoặc đã đổi. Thấy ngoài sông khác với bản đồ, dù là bản đồ nào, thì tin cái bạn đang thấy.</p>
+<p><a class="btn big primary" href="/">Mở bản đồ đường sông</a></p>
+
+<h2>Xem thêm</h2><ul class="pages"><li><a href="/duong-di/ninh-kieu-cai-rang-phong-dien/">Ninh Kiều – Cái Răng – Phong Điền</a><span>17,2 km theo sông Cần Thơ, xuồng máy chừng 1 giờ 10 phút</span></li><li><a href="/duong-song/kenh-xa-no/">Kênh Xà No</a><span>Từ sông Cần Thơ xuống Vị Thanh, khoảng 40 km</span></li><li><a href="/tinh-khong-cau/">Tĩnh không cầu</a><span>Chiều cao công bố của 362 cầu, gõ tên là ra</span></li><li><a href="/cong-ngan-man/">Cống ngăn mặn, âu thuyền</a><span>Vị trí từng cống, có âu hay không, hỏi lịch đóng mở ở đâu</span></li><li><a href="/ban-do-kenh-rach-tphcm/">Kênh rạch TP.HCM</a><span>15 kênh, rạch lớn, kèm cầu thấp và cống ngăn triều</span></li></ul>
+<footer>
+<p>Sửa lần cuối <time datetime="2026-12-28">28/12/2026</time>. caMap là app độc lập, không đại diện cho cơ quan nhà nước nào. <a href="/du-lieu.html">Số liệu trong caMap từ đâu ra</a></p>
+<p>Sông, kênh, vị trí cầu: © <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap</a> và cộng đồng đóng góp, giấy phép <a href="https://opendatacommons.org/licenses/odbl/1-0/" rel="noopener">ODbL 1.0</a>.</p>
+</footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="day" class="page landing">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<title>App bản đồ đường thủy miền Tây cho ghe, xuồng, sà lan – caMap</title>
+<meta name="description" content="App caMap tìm đường trên sông, kênh, rạch miền Tây và TP.HCM, báo trước cầu thấp hơn ghe. Miễn phí, chạy trên iPhone và Android, mất sóng vẫn xem được.">
+<link rel="canonical" href="https://camap.taolaolab.com/app/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="caMap">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:title" content="App tìm đường trên sông cho ghe, xuồng, sà lan">
+<meta property="og:description" content="App caMap tìm đường trên sông, kênh, rạch miền Tây và TP.HCM, báo trước cầu thấp hơn ghe. Miễn phí, chạy trên iPhone và Android, mất sóng vẫn xem được.">
+<meta property="og:url" content="https://camap.taolaolab.com/app/">
+<meta property="og:image" content="https://camap.taolaolab.com/og/app.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Bản đồ đường sông", "item": "https://camap.taolaolab.com/"}, {"@type": "ListItem", "position": 2, "name": "Giới thiệu caMap"}]}, {"@context": "https://schema.org", "@type": "WebApplication", "name": "caMap", "url": "https://camap.taolaolab.com/", "inLanguage": "vi", "applicationCategory": "TravelApplication", "operatingSystem": "Android, iOS, web", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "VND"}, "description": "Tìm đường trên sông, kênh, rạch miền Tây và TP.HCM cho ghe, xuồng, sà lan."}]</script>
+<script>
+// Theme before the first paint, so that night never flashes white. Same rule as themeFor() in js/store.js.
+(function () {
+  var theme = "auto";
+  try {
+    var s = JSON.parse(localStorage.getItem("camap.settings")) || {};
+    if (/^(auto|day|sun|night)$/.test(s.theme)) theme = s.theme;
+    else if (s.night === "on") theme = "night";
+    else if (s.night === "off") theme = "day";
+  } catch (e) { /* private mode or broken data: automatic */ }
+  if (theme === "auto") {
+    var h = (new Date().getUTCHours() + 7) % 24; // Vietnam time
+    theme = h >= 18 || h < 6 ? "night" : "day";
+  }
+  document.documentElement.setAttribute("data-theme", theme);
+  document.querySelector('meta[name="theme-color"]').content = { day: "#ffffff", sun: "#ffffff", night: "#131517" }[theme];
+})();
+</script>
+<link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/app.css">
+<link rel="stylesheet" href="/css/page.css">
+<link rel="stylesheet" href="/trang.css">
+</head>
+<body>
+<header><a class="btn big" href="/"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5 8 12l7 7"/></svg>Về bản đồ</a></header>
+<main>
+<nav class="crumbs" aria-label="Đường dẫn"><a href="/">Bản đồ đường sông</a> › <span>Giới thiệu caMap</span></nav>
+
+<div class="hero">
+<div>
+<h1>App tìm đường trên sông cho ghe, xuồng, sà lan</h1>
+<p class="lead">Chọn chỗ muốn tới, caMap tìm đường theo sông, kênh, rạch ở miền Tây và TP.HCM. Trên đường có cầu nào, cống nào, nó kể ra cho bạn. Cầu nào thấp hơn ghe thì nó báo trước.</p>
+<p class="actions"><a class="btn big primary" href="/">Mở bản đồ</a><a class="btn big" href="#cai">Cài lên điện thoại</a></p>
+<p class="small">Miễn phí, không cần tài khoản, không quảng cáo.</p>
+</div>
+<img class="shot" src="/hinh/app-tuyen.webp" width="540" height="879" alt="Màn hình caMap: đường sông từ bến Ninh Kiều tới chợ nổi Cái Răng, 28 phút, qua 4 cầu, cầu thấp nhất còn dư 3,4 m" fetchpriority="high">
+</div>
+
+<h2>Dùng ra sao</h2>
+<ol class="steps">
+<li><h3>Chọn chỗ muốn tới</h3><p>Gõ tên bến, chợ, cầu hay cống, không dấu cũng được. Điểm đi là chỗ bạn đang đứng, muốn đổi thì bấm vô đổi.</p><img class="shot" src="/hinh/app-mo-dau.webp" width="540" height="879" alt="Màn hình mở đầu của caMap với ô tìm bến, chợ, sông, cầu" loading="lazy" decoding="async"></li>
+<li><h3>Chọn ghe của bạn</h3><p>Có sẵn xuồng, tắc ráng, ghe hàng, sà lan. Biết số đo ghe mình thì nhập chiều cao, bề rộng vô cho sát. Trong hình là sà lan cao 6 m, vướng hai cây cầu ở Cần Thơ nên caMap không dẫn qua.</p><img class="shot" src="/hinh/app-sa-lan.webp" width="540" height="879" alt="caMap báo sà lan không qua được tuyến này vì cầu Hưng Lợi và cầu Quang Trung chỉ hở 5,1 m" loading="lazy" decoding="async"></li>
+<li><h3>Bấm Bắt đầu đi</h3><p>caMap chỉ từng khúc rẽ, cây cầu kế tiếp và mấy giờ tới. Điện thoại có giọng tiếng Việt thì nó đọc luôn cho nghe.</p><img class="shot" src="/hinh/app-dan-duong.webp" width="540" height="879" alt="caMap đang dẫn đường: 570 m nữa chạy thẳng sông Cần Thơ, sau đó là cầu Quang Trung" loading="lazy" decoding="async"></li>
+</ol>
+
+<div class="split">
+<div>
+<h2>Số nào có nguồn, số nào là đoán</h2>
+<p>Bấm vô một cây cầu thì thấy lúc bạn tới gầm cầu còn cách nước bao nhiêu, ghe bạn cần bao nhiêu, và con số đó lấy từ đâu ra.</p>
+<p>caMap có khoảng 20.000 chỗ có cầu bắc qua nước, mà mới 362 chỗ có số công bố. Mấy chỗ còn lại caMap đoán theo loại cầu, và ghi rõ là ước tính. <a href="/tinh-khong-cau/">Coi bảng các cầu đã có số công bố</a></p>
+<p>Bạn đi ngang thấy khác thì báo ngay ở chỗ đó, có người coi lại rồi mới sửa.</p>
+</div>
+<img class="shot" src="/hinh/app-cau.webp" width="540" height="879" alt="Thẻ cầu Hưng Lợi trong caMap: gầm cầu cách nước 5,1 m, ghe cần 1,7 m, theo số công bố" loading="lazy" decoding="async">
+</div>
+
+<h2>Trong caMap có gì</h2>
+<table role="table"><thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Có</th><th role="columnheader" scope="col">Bao nhiêu</th><th role="columnheader" scope="col">Cần biết</th></tr></thead><tbody role="rowgroup"><tr role="row"><th role="rowheader" scope="row">Sông, kênh, rạch</th><td role="cell" data-h="Bao nhiêu">Hơn 35.000 km</td><td role="cell" data-h="Cần biết">Vẽ từ OpenStreetMap. <a href="/duong-song/">Coi từng sông, kênh</a></td></tr><tr role="row"><th role="rowheader" scope="row">Cầu</th><td role="cell" data-h="Bao nhiêu">Khoảng 20.000 chỗ</td><td role="cell" data-h="Cần biết">362 chỗ có số công bố</td></tr><tr role="row"><th role="rowheader" scope="row">Cống, âu thuyền</th><td role="cell" data-h="Bao nhiêu">56</td><td role="cell" data-h="Cần biết">Đóng hay mở là đoán theo thông báo đã đăng. <a href="/cong-ngan-man/">Hỏi lịch cống ở đâu</a></td></tr><tr role="row"><th role="rowheader" scope="row">Chợ</th><td role="cell" data-h="Bao nhiêu">811</td><td role="cell" data-h="Cần biết">Trên bờ và chợ nổi</td></tr><tr role="row"><th role="rowheader" scope="row">Bến phà, bến cảng</th><td role="cell" data-h="Bao nhiêu">366</td><td role="cell" data-h="Cần biết"></td></tr></tbody></table>
+
+<h2>Cái gì caMap chưa biết</h2>
+<div class="note"><span class="disc warn"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2 1.8 20.5h20.4Z"/><path d="M12 9.5v5M12 17.6v.1"/></svg></span><p><b>Tới cầu phải tự ngó khoảng hở rồi mới chui.</b> Số ở trang này lấy từ giấy tờ, báo chí đã đăng, không phải số đo hôm nay. Nước lớn thì khoảng hở thấp hơn. Thấy ngoài sông khác với trang này thì tin cái bạn đang thấy.</p></div>
+<ul>
+<li>Chỗ nào cạn. caMap chưa kiểm tra độ sâu, ghe chở nặng phải tự dò.</li>
+<li>Cống đang đóng hay mở ngay lúc này. Tới gần thì gọi hỏi.</li>
+<li>Đường ngoài miền Tây, TP.HCM và mấy tỉnh kế bên.</li>
+</ul>
+<p>caMap là app độc lập, không phải của cơ quan đường thủy. Thấy ngoài sông khác với trong app thì tin cái bạn đang thấy.</p>
+
+<h2 id="cai">Cài lên điện thoại</h2>
+<p>caMap chạy ngay trên trình duyệt, không cài cũng xài được. Đưa ra màn hình chính thì mở cho lẹ, giống như một app.</p>
+<div class="cards">
+<section><h3>iPhone</h3><p>Mở <b>camap.taolaolab.com</b> bằng Safari. Bấm <b>Chia sẻ</b>, kéo xuống chọn <b>Thêm vào Màn hình chính</b>. <a href="https://support.apple.com/vi-vn/guide/iphone/iph42ab2f3a7/ios" rel="noopener">Apple hướng dẫn có hình</a></p></section>
+<section><h3>Android</h3><p>Mở <b>camap.taolaolab.com</b> bằng Chrome. Bấm dấu ba chấm, chọn <b>Cài đặt và tạo lối tắt</b>. Chrome bản cũ ghi là <b>Cài đặt ứng dụng</b> hoặc <b>Thêm vào màn hình chính</b>.</p></section>
+<section><h3>Google Play</h3><p>Bản Android riêng đang cho một nhóm nhỏ chạy thử, chưa mở cho mọi người tải. Mở rồi thì link nằm ở đây.</p></section>
+</div>
+<p>Trước khi ra sông, nhớ mở <b>Lớp bản đồ</b>, chọn <b>Tải bản đồ về máy</b> lúc còn sóng. Cả vùng miền Tây và TP.HCM nặng khoảng 27 MB.</p>
+
+<h2>Hỏi hay gặp</h2>
+<h3>Mất sóng thì có chạy không?</h3>
+<p>Có, nếu bạn đã mở caMap và tải bản đồ về máy lúc còn mạng. Mất sóng thì app tìm đường ngay trong máy. Lúc đó nó chưa tính được nước lớn nước ròng, chỉ coi như nước đang cao.</p>
+<h3>Sà lan dùng được không?</h3>
+<p>Được. Chọn sà lan rồi nhập đúng chiều cao, bề rộng. Nhưng caMap chưa biết chỗ cạn, nên vẫn phải coi thông báo luồng.</p>
+<h3>Vị trí của tôi có bị gửi đi đâu không?</h3>
+<p>Khi tìm đường lúc có mạng, điểm đi và điểm đến được gửi lên máy chủ caMap để tính đường. Không có tài khoản, không có công cụ theo dõi. <a href="/privacy.html">Đọc chính sách quyền riêng tư</a></p>
+<h3>Tắt màn hình có dẫn đường tiếp không?</h3>
+<p>Bản web thì không, phải để màn hình sáng. Lúc dẫn đường caMap giữ cho màn hình khỏi tự tắt, nhớ cắm sạc.</p>
+<p><a class="btn big primary" href="/">Mở bản đồ</a></p>
+
+<h2>Xem thêm</h2><ul class="pages"><li><a href="/tinh-khong-cau/">Tĩnh không cầu</a><span>Chiều cao công bố của 362 cầu, gõ tên là ra</span></li><li><a href="/duong-song/">Sông, kênh</a><span>Danh sách sông, kênh có trang riêng</span></li><li><a href="/duong-di/">Đi đường sông</a><span>Các chuyến đã dò sẵn, có cây số từng đoạn</span></li><li><a href="/cong-ngan-man/">Cống ngăn mặn, âu thuyền</a><span>Vị trí từng cống, có âu hay không, hỏi lịch đóng mở ở đâu</span></li><li><a href="/google-map-duong-song/">Google Maps có chỉ đường sông không?</a><span>Thử ba chuyến trên Google Maps, so với đường đi theo sông</span></li></ul>
+<footer>
+<p>Sửa lần cuối <time datetime="2026-12-28">28/12/2026</time>. caMap là app độc lập, không đại diện cho cơ quan nhà nước nào. <a href="/du-lieu.html">Số liệu trong caMap từ đâu ra</a></p>
+<p>Sông, kênh, vị trí cầu: © <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap</a> và cộng đồng đóng góp, giấy phép <a href="https://opendatacommons.org/licenses/odbl/1-0/" rel="noopener">ODbL 1.0</a>.</p>
+</footer>
+</main>
+</body>
+</html>
